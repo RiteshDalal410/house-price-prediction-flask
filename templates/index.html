@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Estimate a block’s median house value</h1>
+<p>Fields start at typical values. Change any of them and estimate.</p>
+<div class="split">
+  <form method="post" class="panel grid">
+    {% for c in numeric %}
+    <label>{{ labels.get(c, c) }}<input type="number" step="any" name="{{ c }}" value="{{ values[c] }}" required></label>
+    {% endfor %}
+    <label>Ocean proximity
+      <select name="ocean_proximity">
+        {% for c in categories %}<option {% if values.ocean_proximity == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+      </select>
+    </label>
+    <button>Estimate price</button>
+  </form>
+  <aside class="panel" aria-live="polite">
+    {% if error %}<p class="error">{{ error }}</p>
+    {% elif result %}
+      <p>Estimated median value</p>
+      <div class="price">${{ "{:,.0f}".format(result.price) }}</div>
+      <p>Most trees fall between ${{ "{:,.0f}".format(result.low) }} and ${{ "{:,.0f}".format(result.high) }} (10th to 90th percentile).</p>
+      {% for w in warnings %}<p class="warn">{{ w }}</p>{% endfor %}
+    {% else %}<p>Your estimate will appear here.</p>{% endif %}
+  </aside>
+</div>
+{% endblock %}

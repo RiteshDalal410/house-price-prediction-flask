@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>How well the model performs</h1>
+<div class="stats">
+  <div class="panel">R² on test set<b>{{ "%.3f"|format(m.r2) }}</b></div>
+  <div class="panel">RMSE<b>${{ "{:,.0f}".format(m.rmse) }}</b></div>
+  <div class="panel">Mean absolute error<b>${{ "{:,.0f}".format(m.mae) }}</b></div>
+</div>
+{% for title, html in charts.items() %}
+<section class="panel"><h2>{{ title }}</h2>{{ html|safe }}</section>
+{% endfor %}
+{% endblock %}

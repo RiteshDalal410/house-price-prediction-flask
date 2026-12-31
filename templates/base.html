@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>California house price estimator</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav>
+  <strong>House price estimator</strong>
+  {% for ep, name in [('predict','Estimate'), ('insights','Model insights'), ('batch','Batch CSV')] %}
+  <a href="{{ url_for(ep) }}" {% if request.endpoint == ep %}aria-current="page"{% endif %}>{{ name }}</a>
+  {% endfor %}
+</nav>
+<main>{% block content %}{% endblock %}</main>
+<footer>Trained on California census block data. For study purposes, not current market prices.</footer>
+</body>
+</html>

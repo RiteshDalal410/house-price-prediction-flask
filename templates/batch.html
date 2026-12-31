@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Score a whole CSV file</h1>
+<p>Upload up to 5 MB. You get the same file back with a predicted price column.</p>
+<form method="post" enctype="multipart/form-data" class="panel">
+  <input type="file" name="file" accept=".csv" required>
+  <button>Download predictions</button>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <p>Required columns: {{ columns|join(", ") }}</p>
+</form>
+{% endblock %}
